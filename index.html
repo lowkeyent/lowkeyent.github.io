@@ -368,7 +368,7 @@
     <div class="embed" id="soundcloudEmbed" hidden></div>
     <div class="stack">
       <a class="card" href="https://open.spotify.com/artist/7nwSF3VIFOivG349y4KMiA" target="_blank" rel="noopener" style="--b:#1DB954"><span class="ico">🎧</span><span class="txt"><strong>Spotify</strong><small>Stream the latest tracks</small></span><span class="arr">›</span></a>
-      <a class="card" href="#" target="_blank" rel="noopener" style="--b:#FF5500"><span class="ico">☁️</span><span class="txt"><strong>SoundCloud</strong><small>Demos, loosies &amp; unreleased</small></span><span class="arr">›</span></a>
+      <a class="card" href="https://soundcloud.com/chaosiskoz" target="_blank" rel="noopener" style="--b:#FF5500"><span class="ico">☁️</span><span class="txt"><strong>SoundCloud</strong><small>Demos, loosies &amp; unreleased</small></span><span class="arr">›</span></a>
       <a class="card" href="https://music.apple.com/us/artist/k-oz/206721795" target="_blank" rel="noopener" style="--b:#FA243C"><span class="ico">🎵</span><span class="txt"><strong>Apple Music</strong><small>Full discography</small></span><span class="arr">›</span></a>
     </div>
   </section>
@@ -428,7 +428,7 @@
       { id: 'Qtvf8Q2oKiM', label: 'K-Oz Drop' }
     ],
     spotify:    'https://open.spotify.com/artist/7nwSF3VIFOivG349y4KMiA',
-    soundcloud: '',
+    soundcloud: 'https://soundcloud.com/chaosiskoz',
     autoplay:   true    // start the music as soon as the page opens
   };
   /* ============================================== */
@@ -448,7 +448,10 @@
       const box = document.getElementById('soundcloudEmbed');
       const src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(sc) +
                   '&color=%237bb2dd&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false';
-      box.innerHTML = `<iframe src="${src}" height="166" loading="lazy" allow="autoplay" title="SoundCloud player"></iframe>`;
+      // a single track gets the compact player; a profile, set or playlist gets the tall one with a track list
+      const path = new URL(sc).pathname.split('/').filter(Boolean);
+      const single = path.length === 2 && !['sets', 'tracks', 'albums', 'popular-tracks', 'reposts', 'likes'].includes(path[1]);
+      box.innerHTML = `<iframe src="${src}" height="${single ? 166 : 400}" loading="lazy" allow="autoplay" title="SoundCloud player"></iframe>`;
       box.hidden = false;
     }
   })();
